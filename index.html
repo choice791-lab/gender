@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공통 앱 젠더</title>
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="앱 젠더">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="font/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="gender.css">
+</head>
+<body>
+
+<main id="home">
+<section class="green">
+  <h1 id="head"></h1>
+  <p id="sub"></p>
+  <svg id="art" viewBox="0 0 360 236" role="img" aria-label="앱 파일 하나가 젠더를 거쳐 아이폰과 안드로이드에 이어진 그림">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe7e3"/></linearGradient></defs>
+    <path d="M104 150c0 34 58 18 58 52M256 150c0 34-58 18-58 52" fill="none" stroke="#04140d" stroke-width="11"/>
+    <path d="M102 152c0 32 57 16 58 46M254 152c0 30-55 16-58 46" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5"/>
+    <rect x="96" y="140" width="16" height="16" rx="3" fill="#fff"/><rect x="248" y="140" width="16" height="16" rx="3" fill="#fff"/>
+    <rect x="66" y="4" width="76" height="140" rx="17" fill="#04140d"/><rect x="71" y="9" width="66" height="130" rx="12" fill="#fff"/><rect x="93" y="14" width="22" height="6" rx="3" fill="#04140d"/>
+    <rect x="218" y="0" width="76" height="144" rx="9" fill="#04140d"/><rect x="222" y="4" width="68" height="136" rx="5" fill="#fff"/><circle cx="256" cy="12" r="3.2" fill="#04140d"/>
+    <g fill="#ffd6e0"><rect x="84" y="42" width="40" height="40" rx="9"/><rect x="236" y="42" width="40" height="40" rx="9"/></g><path d="M95 62l6 6 12-13M247 62l6 6 12-13" fill="none" stroke="#04140d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="12" font-weight="600" text-anchor="middle" fill="#04140d"><text x="104" y="104">아이폰</text><text x="256" y="104">안드로이드</text></g>
+    <rect x="122" y="196" width="116" height="60" rx="12" fill="url(#g1)"/><path d="M134 196h92a12 12 0 0 1 12 12v3H122v-3a12 12 0 0 1 12-12z" fill="#fff"/>
+    <text x="180" y="226" font-size="15" font-weight="800" text-anchor="middle" fill="#04140d">젠더</text>
+  </svg>
+</section>
+
+<section class="pink">
+  <p id="say" role="status" hidden></p>
+  <div class="cart" id="slot" hidden>
+    <div class="app"><img id="icon" alt=""><div><h2 id="name"></h2><p id="meta"></p></div></div>
+    <p class="print"><span>파일 지문</span><b id="print"></b></p>
+    <p id="state"></p>
+    <div class="note" id="asks" hidden></div>
+    <div class="note" id="warn" hidden></div>
+    <div class="do"><button class="go" id="install" type="button"></button><button id="once" type="button">설치하지 않고 한 번만 열기</button><button id="drop" type="button">닫기</button></div>
+  </div>
+  <div class="cart bad" id="bad" role="alert" hidden><div id="why"></div><div class="do"><button id="badclose" type="button">닫기</button></div></div>
+  <div class="cart" id="guide" hidden>
+    <h2>홈 화면에 먼저 추가해 주세요</h2>
+    <p>그래야 인터넷 없이도 앱처럼 열리고, 적어 둔 내용이 오래 남습니다.</p>
+    <ol>
+      <li>공유 단추 <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="네모에서 화살표가 위로 나온 그림"><path d="M6 9H3v13h14V9h-3M10 15V2M6 6l4-4 4 4"/></svg> 를 누릅니다. 보이지 않으면 ··· 안에 있습니다.</li>
+      <li>“홈 화면에 추가”를 누릅니다. 보이지 않으면 “더 보기”를 누릅니다.</li>
+      <li>홈 화면에 생긴 “앱 젠더”를 엽니다.</li>
+    </ol>
+    <p class="soft">카카오톡 같은 앱 안에서 열었다면 먼저 사파리로 여세요.</p>
+    <div class="do"><button id="stay" type="button">추가하지 않고 여기서 써 보기</button></div>
+    <p class="soft">여기서 넣은 앱은 홈 화면의 젠더로 옮겨지지 않습니다.</p>
+  </div>
+  <ul id="shelf"></ul>
+  <p id="empty" hidden>아직 설치한 앱이 없습니다.<br>받은 앱 파일(.capp)을 넣으면 여기에 놓입니다.</p>
+  <p id="net">인터넷 없이 열 준비를 하고 있습니다. 잠시 켜 두세요.</p>
+</section>
+
+<div class="dock"><button class="go" id="pick" type="button">앱 파일 넣기</button></div>
+</main>
+
+<section id="run" aria-label="앱 화면" hidden>
+  <header>
+    <button id="back" type="button" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <b id="title"></b>
+    <button id="more" type="button" aria-label="앱 정보" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
+  </header>
+  <div id="stage">
+    <div id="layer">
+      <p id="toast" role="status" hidden></p>
+      <div id="ask" role="alertdialog" aria-modal="true" aria-labelledby="asktext" hidden><div><p id="asktext"></p><div><button class="no" id="no" type="button"></button><button class="yes" id="yes" type="button"></button></div></div></div>
+    </div>
+    <div id="info" hidden>
+      <h2>앱 정보</h2>
+      <dl id="facts"></dl>
+      <div id="issues"></div>
+      <button id="bell" type="button" hidden></button>
+      <button id="wipe" type="button"></button>
+      <button id="gone" type="button"></button>
+      <button id="closeinfo" type="button"></button>
+    </div>
+  </div>
+</section>
+
+<script>
+if (!CSS.supports("color", "light-dark(#fff, #000)")) document.body.innerHTML = '<p style="padding:40px 20px;font:18px/1.6 sans-serif">이 폰의 화면 엔진이 오래되어 젠더를 열 수 없습니다. 안드로이드는 Play 스토어에서 "Android 시스템 WebView"를, 아이폰은 iOS를 업데이트해 주세요.</p>';
+</script>
+<script src="core.js"></script>
+<script src="screen.js"></script>
+<script src="phone.js"></script>
+<script src="gender.js"></script>
+</body>
+</html>
